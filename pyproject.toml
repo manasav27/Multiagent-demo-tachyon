@@ -1,0 +1,42 @@
+[project]
+name = "conference-booking-assistant"
+version = "0.1.0"
+description = "Google ADK multi-agent conference room booking assistant"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cloud-sql-python-connector[pymysql]>=1.18.5",
+    "google-adk==2.3.0",
+    "google-cloud-aiplatform[agent-engines]>=1.125.0",
+    "python-dotenv>=1.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.0",
+    "pytest-cov>=6.2.0",
+    "pytest-asyncio>=1.0.0",
+    "ruff>=0.12.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/conference_booking_assistant",
+    "src/conference_booking_parallel",
+    "src/conference_booking_sequential",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --disable-warnings"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

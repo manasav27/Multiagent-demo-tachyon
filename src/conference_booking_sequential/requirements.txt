@@ -1,0 +1,4 @@
+cloud-sql-python-connector[pymysql]>=1.18.5
+google-adk[a2a]==2.3.0
+google-cloud-aiplatform[agent-engines]>=1.125.0
+python-dotenv>=1.2.0

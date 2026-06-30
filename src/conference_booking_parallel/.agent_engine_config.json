@@ -1,0 +1,4 @@
+{
+  "display_name": "Conference Booking Assistant - Parallel",
+  "description": "Parallel ADK multi-agent room booking with shared Cloud SQL persistence"
+}
